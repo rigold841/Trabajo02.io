@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Generador de Certificados</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+  <!-- PANEL DE CONTROL -->
+  <aside class="panel no-print">
+    <div class="panel-header">
+      <h2>✍ Configurar Certificado</h2>
+    </div>
+
+    <div class="form-group">
+      <label>Nombre del Participante *</label>
+      <input type="text" id="inputNombre" placeholder="Ej: María García" oninput="actualizar()" />
+    </div>
+
+    <div class="form-group">
+      <label>Curso / Programa *</label>
+      <input type="text" id="inputCurso" placeholder="Ej: Programación Web Avanzada" oninput="actualizar()" />
+    </div>
+
+    <div class="form-group">
+      <label>Institución</label>
+      <input type="text" id="inputInstitucion" placeholder="Ej: Universidad Nacional" oninput="actualizar()" />
+    </div>
+
+    <div class="form-group">
+      <label>Fecha *</label>
+      <input type="date" id="inputFecha" oninput="actualizar()" />
+    </div>
+
+    <div class="form-group">
+      <label>Horas de duración</label>
+      <input type="number" id="inputHoras" placeholder="Ej: 40" min="1" oninput="actualizar()" />
+    </div>
+
+    <div class="form-group">
+      <label>Firmante / Director</label>
+      <input type="text" id="inputFirmante" placeholder="Ej: Dr. Juan Pérez" oninput="actualizar()" />
+    </div>
+
+    <p id="errorPanel" class="error-msg"></p>
+
+    <button class="btn-imprimir" onclick="imprimirCertificado()">🖨 Generar PDF</button>
+  </aside>
+
+  <!-- CERTIFICADO IMPRIMIBLE -->
+  <div class="canvas-area">
+    <div id="certificado">
+      <div class="cert-corner cert-corner--tl"></div>
+      <div class="cert-corner cert-corner--tr"></div>
+      <div class="cert-corner cert-corner--bl"></div>
+      <div class="cert-corner cert-corner--br"></div>
+
+      <div class="cert-inner">
+        <div class="cert-logo">🎓</div>
+        <div class="cert-institucion" id="certInstitucion">Universidad Nacional</div>
+
+        <div class="cert-titulo">CERTIFICADO DE PARTICIPACIÓN</div>
+
+        <div class="cert-cuerpo">
+          <p class="cert-intro">Se certifica que</p>
+          <div class="cert-nombre" id="certNombre">— Nombre del Participante —</div>
+          <p class="cert-descripcion">
+            ha completado satisfactoriamente el curso de
+          </p>
+          <div class="cert-curso" id="certCurso">— Nombre del Curso —</div>
+          <p class="cert-horas" id="certHoras"></p>
+        </div>
+
+        <div class="cert-fecha-wrap">
+          <span id="certFecha">—</span>
+        </div>
+
+        <div class="cert-firmas">
+          <div class="firma-bloque">
+            <div class="firma-linea"></div>
+            <div class="firma-nombre" id="certFirmante">Director Académico</div>
+            <div class="firma-cargo">Firma Autorizada</div>
+          </div>
+          <div class="cert-sello">✦</div>
+          <div class="firma-bloque">
+            <div class="firma-linea"></div>
+            <div class="firma-nombre">Secretaría</div>
+            <div class="firma-cargo">Registro Académico</div>
+          </div>
+        </div>
+
+        <div class="cert-num" id="certNum"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

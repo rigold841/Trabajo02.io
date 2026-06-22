@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tienda Online</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">🛍 TechShop PY</div>
+      <div class="cart-btn-wrap">
+        <button class="cart-btn" onclick="toggleCarrito()">
+          🛒 Carrito <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-layout">
+
+    <!-- TIENDA -->
+    <section class="tienda-section">
+      <h2>Productos</h2>
+      <div class="search-wrap">
+        <input type="text" id="buscador" placeholder="🔍 Buscar producto..." oninput="filtrarProductos()" />
+      </div>
+      <div class="productos-grid" id="productosGrid"></div>
+    </section>
+
+    <!-- CARRITO LATERAL -->
+    <aside class="carrito-aside" id="carritoAside">
+      <div class="carrito-header">
+        <h2>🛒 Carrito</h2>
+        <button class="close-btn no-print" onclick="toggleCarrito()">✕</button>
+      </div>
+
+      <div class="search-wrap">
+        <input type="text" id="buscadorCarrito" placeholder="🔍 Filtrar en carrito..." oninput="filtrarCarrito()" />
+      </div>
+
+      <div class="carrito-lista" id="carritoLista">
+        <p class="carrito-empty" id="carritoEmpty">El carrito está vacío.</p>
+      </div>
+
+      <div class="carrito-total">
+        <div class="total-row"><span>Subtotal:</span><span id="totalSub">₲ 0</span></div>
+        <div class="total-row total-final"><span>TOTAL:</span><span id="totalFinal">₲ 0</span></div>
+      </div>
+
+      <div class="carrito-acciones no-print">
+        <button class="btn-vaciar" onclick="vaciarCarrito()">🗑 Vaciar</button>
+        <button class="btn-comprar" onclick="generarComprobante()">🖨 Comprobante PDF</button>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- COMPROBANTE DE COMPRA (oculto, solo para imprimir) -->
+  <div id="comprobante" class="comprobante-print">
+    <div class="comp-header">
+      <h1>🛍 TechShop PY</h1>
+      <p>Comprobante de Compra</p>
+    </div>
+    <table class="comp-tabla">
+      <thead>
+        <tr><th>Producto</th><th>Cant.</th><th>Precio Unit.</th><th>Subtotal</th></tr>
+      </thead>
+      <tbody id="comprobanteCuerpo"></tbody>
+    </table>
+    <div class="comp-total">
+      <div><span>Subtotal:</span><span id="compSub"></span></div>
+      <div class="comp-total-final"><span>TOTAL:</span><span id="compTotal"></span></div>
+    </div>
+    <div class="comp-footer">
+      <p>Fecha: <span id="compFecha"></span></p>
+      <p>Nro. Comprobante: <span id="compNum"></span></p>
+      <p>¡Gracias por su compra en TechShop PY!</p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
